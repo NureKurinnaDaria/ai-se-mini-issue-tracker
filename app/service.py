@@ -2,8 +2,9 @@
 
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from time import perf_counter
 
-from app import database
+from app import database, triage
 from app.schemas import (
     ApiValidationError,
     CommentCreate,
@@ -197,6 +198,21 @@ def list_comments(db_path, raw_id):
     with _connection(db_path) as conn:
         issue = _load_issue(conn, raw_id)
         return database.list_comments(conn, issue["id"])
+
+
+def triage_issue(db_path, raw_id, provider=None):
+    """POST /issues/{id}/triage: 404 → порада. Заявку лише читаємо (FR-08)."""
+    started = perf_counter()
+    with _connection(db_path) as conn:
+        issue = _load_issue(conn, raw_id)
+    result = triage.advise(issue["title"], issue["description"], provider)
+    del result["provider_calls"]
+    return {
+        "issue_id": issue["id"],
+        **result,
+        "needs_review": True,
+        "latency_ms": int((perf_counter() - started) * 1000),
+    }
 
 
 def matches_status(issue, value):

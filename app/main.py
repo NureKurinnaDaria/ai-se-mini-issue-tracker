@@ -7,7 +7,7 @@ from app.database import DEFAULT_DB_PATH, init_db
 from app.routes import router
 
 
-def create_app(db_path=None):
+def create_app(db_path=None, provider=None):
     path = str(db_path or os.environ.get("ISSUE_TRACKER_DB", DEFAULT_DB_PATH))
 
     @asynccontextmanager
@@ -17,6 +17,8 @@ def create_app(db_path=None):
 
     app = FastAPI(title="Mini Issue Tracker", lifespan=lifespan)
     app.state.db_path = path
+    # None — режим disabled: порада лише за правилами.
+    app.state.provider = provider
     app.include_router(router)
 
     @app.get("/health")

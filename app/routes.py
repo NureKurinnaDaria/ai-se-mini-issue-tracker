@@ -4,7 +4,13 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from app import service
-from app.schemas import ApiValidationError, CommentOut, IssueOut, UserOut
+from app.schemas import (
+    ApiValidationError,
+    CommentOut,
+    IssueOut,
+    TriageOut,
+    UserOut,
+)
 
 router = APIRouter()
 
@@ -120,4 +126,13 @@ async def create_comment(issue_id: str, request: Request):
 def list_comments(issue_id: str, request: Request):
     return _respond(
         lambda: service.list_comments(request.app.state.db_path, issue_id)
+    )
+
+
+@router.post("/issues/{issue_id}/triage", response_model=TriageOut)
+def triage_issue(issue_id: str, request: Request):
+    # Тіло запиту не читається; назву й опис сервіс бере із заявки.
+    state = request.app.state
+    return _respond(
+        lambda: service.triage_issue(state.db_path, issue_id, state.provider)
     )

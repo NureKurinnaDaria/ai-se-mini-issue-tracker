@@ -6,6 +6,7 @@ from pydantic import (
     AfterValidator,
     BaseModel,
     ConfigDict,
+    Field,
     StringConstraints,
     ValidationError,
 )
@@ -89,6 +90,27 @@ class CommentOut(BaseModel):
     author_id: int
     text: str
     created_at: str
+
+
+class Suggestion(BaseModel):
+    """Порада провайдера або правил: рівно три поля."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+
+    category: Literal["frontend", "backend", "account", "other"]
+    priority: Priority
+    summary: str = Field(min_length=1, max_length=160)
+
+
+class TriageOut(BaseModel):
+    issue_id: int
+    suggestion: Suggestion
+    source: Literal["llm", "mock", "rule_based"]
+    fallback_used: bool
+    error_code: Literal["disabled", "invalid_output", "timeout", "unavailable"] | None
+    needs_review: bool
+    retrieved_card_ids: list[str]
+    latency_ms: int
 
 
 class ApiValidationError(Exception):
