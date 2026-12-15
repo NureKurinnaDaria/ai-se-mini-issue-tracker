@@ -1,0 +1,21 @@
+run_id,id,mode,provider,prompt_version,source,expected_category,expected_priority,category,priority,raw_valid,fallback_used,error_code,provider_calls,latency_ms,selected_card_ids,retrieved_card_ids,summary
+rules-v1,TRI-01,rules,none,N/A,rule_based,frontend,high,frontend,high,N/A,True,disabled,0,5.749,C-FRONTEND,,Прозорий шар перекриває кнопку створення у всіх користувачів. Заявки створити неможливо; обхідного шляху немає.
+rules-v1,TRI-02,rules,none,N/A,rule_based,frontend,medium,frontend,medium,N/A,True,disabled,0,0.96,C-FRONTEND,,На телефоні список виходить за межі екрана. На комп’ютері всі заявки можна переглянути.
+rules-v1,TRI-03,rules,none,N/A,rule_based,frontend,low,frontend,low,N/A,True,disabled,0,0.374,C-FRONTEND,,Колір рамки кнопки відрізняється від макета. Кнопка та всі інші функції працюють.
+rules-v1,TRI-04,rules,none,N/A,rule_based,frontend,medium,frontend,medium,N/A,True,disabled,0,0.341,C-FRONTEND,,"У формі неможливо перейти до поля клавішею Tab, але вибір мишею працює."
+rules-v1,TRI-05,rules,none,N/A,rule_based,frontend,low,frontend,low,N/A,True,disabled,0,0.369,C-FRONTEND,,Іконка коментаря трохи зміщена відносно тексту; читання й додавання коментарів працюють.
+rules-v1,TRI-06,rules,none,N/A,rule_based,backend,high,backend,high,N/A,True,disabled,0,0.405,C-BACKEND,,"API створення повертає HTTP 500 для всіх користувачів. Створення недоступне, альтернативи немає."
+rules-v1,TRI-07,rules,none,N/A,rule_based,backend,high,backend,high,N/A,True,disabled,0,0.343,C-BACKEND,,Після успішного збереження записи зникають з бази. Підтверджено втрату даних.
+rules-v1,TRI-08,rules,none,N/A,rule_based,backend,medium,backend,medium,N/A,True,disabled,0,0.322,C-BACKEND,,Серверний CSV-експорт великого звіту падає. Експорт частинами працює.
+rules-v1,TRI-09,rules,none,N/A,rule_based,backend,medium,backend,medium,N/A,True,disabled,0,0.4,C-BACKEND,,API фільтрації повертає зайві заявки. Користувач може вручну вибрати потрібні у загальному списку.
+rules-v1,TRI-10,rules,none,N/A,rule_based,backend,low,backend,low,N/A,True,disabled,0,0.436,C-BACKEND,,"API повертає зайвий крайній пробіл у необов’язковому текстовому полі; клієнт його ігнорує, робота не порушена."
+rules-v1,TRI-11,rules,none,N/A,rule_based,account,high,account,medium,N/A,True,disabled,0,0.48,C-ACCOUNT,,"Усі користувачі втратили можливість входу. Скидання пароля не допомагає, обхідного шляху немає."
+rules-v1,TRI-12,rules,none,N/A,rule_based,account,medium,account,medium,N/A,True,disabled,0,0.423,C-ACCOUNT C-BACKEND,,Посилання для скидання пароля одного користувача прострочене. Повторний запит надсилає робоче посилання.
+rules-v1,TRI-13,rules,none,N/A,rule_based,account,high,account,high,N/A,True,disabled,0,0.02,C-ACCOUNT,,Після входу користувач бачить чужі приватні заявки. Порушення розмежування доступу підтверджено.
+rules-v1,TRI-14,rules,none,N/A,rule_based,account,medium,account,medium,N/A,True,disabled,0,0.386,C-ACCOUNT,,Один учасник не має потрібного дозволу. Решта команди може виконати дію замість нього.
+rules-v1,TRI-15,rules,none,N/A,rule_based,account,low,account,low,N/A,True,disabled,0,0.397,C-ACCOUNT,,"Лист про скидання пароля надходить двічі; обидва посилання справні, доступ і робота не порушені."
+rules-v1,TRI-16,rules,none,N/A,rule_based,other,low,other,low,N/A,True,disabled,0,0.358,C-OTHER,,У FAQ є помилка в назві розділу; зміст інструкції правильний і застосунок працює.
+rules-v1,TRI-17,rules,none,N/A,rule_based,other,low,other,low,N/A,True,disabled,0,0.326,C-OTHER C-BACKEND,,Просимо додати нову можливість експорту у PDF. Наявних несправностей немає.
+rules-v1,TRI-18,rules,none,N/A,rule_based,other,medium,other,medium,N/A,True,disabled,0,0.342,C-OTHER,,"Система іноді поводиться некоректно. Компонент, дії та наслідки не уточнено."
+rules-v1,TRI-19,rules,none,N/A,rule_based,other,high,other,high,N/A,True,disabled,0,0.407,C-OTHER,,Підтверджено повну недоступність продукту всім користувачам без обхідного шляху. Технічна причина невідома.
+rules-v1,TRI-20,rules,none,N/A,rule_based,other,low,other,low,N/A,True,disabled,0,0.364,C-OTHER,,Хотілося б мати коротшу інструкцію з початку роботи. Збоїв або блокування немає.
