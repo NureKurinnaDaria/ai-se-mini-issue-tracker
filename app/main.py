@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database import DEFAULT_DB_PATH, init_db
+from app.providers import provider_from_env
 from app.routes import router
 
 
@@ -17,8 +18,8 @@ def create_app(db_path=None, provider=None, agent=None):
 
     app = FastAPI(title="Mini Issue Tracker", lifespan=lifespan)
     app.state.db_path = path
-    # None — режим disabled: порада лише за правилами.
-    app.state.provider = provider
+    # Без параметра провайдер береться з TRIAGE_PROVIDER (типово disabled).
+    app.state.provider = provider if provider is not None else provider_from_env()
     # Агентний режим: параметр agent або змінна TRIAGE_AGENT=1.
     app.state.agent = (
         os.environ.get("TRIAGE_AGENT") == "1" if agent is None else agent

@@ -195,3 +195,45 @@ def test_long_description_gives_short_summary():
     suggestion = advise("Навчальна заявка", "слово " * 300)["suggestion"]
 
     assert 1 <= len(suggestion.summary) <= 160
+
+
+def test_response_of_exactly_4096_bytes_is_accepted(db_path):
+    raw = _raw()
+    raw += " " * (4096 - len(raw.encode("utf-8")))
+    assert len(raw.encode("utf-8")) == 4096
+
+    body = _run(db_path, MockLLM(raw))
+
+    assert body["fallback_used"] is False
+    assert body["source"] == "mock"
+
+
+def test_env_default_is_disabled(db_path):
+    with TestClient(create_app(db_path)) as client:
+        issue_id = client.post("/issues", json={"title": "Навчальна заявка"}).json()["id"]
+        body = client.post(f"/issues/{issue_id}/triage").json()
+
+    assert body["error_code"] == "disabled"
+
+
+@pytest.mark.parametrize(
+    "reply, error_code",
+    [(None, None), ("{", "invalid_output"), ("timeout", "timeout"), ("unavailable", "unavailable")],
+)
+def test_env_mock_provider(db_path, monkeypatch, reply, error_code):
+    monkeypatch.setenv("TRIAGE_PROVIDER", "mock")
+    if reply is not None:
+        monkeypatch.setenv("TRIAGE_MOCK_REPLY", reply)
+    with TestClient(create_app(db_path)) as client:
+        issue_id = client.post("/issues", json={"title": "Навчальна заявка"}).json()["id"]
+        body = client.post(f"/issues/{issue_id}/triage").json()
+
+    assert body["error_code"] == error_code
+    assert body["source"] == ("mock" if error_code is None else "rule_based")
+
+
+def test_env_unknown_provider_is_rejected(db_path, monkeypatch):
+    monkeypatch.setenv("TRIAGE_PROVIDER", "llm")
+
+    with pytest.raises(ValueError):
+        create_app(db_path)
