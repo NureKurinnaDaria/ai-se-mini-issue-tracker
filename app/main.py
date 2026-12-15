@@ -7,7 +7,7 @@ from app.database import DEFAULT_DB_PATH, init_db
 from app.routes import router
 
 
-def create_app(db_path=None, provider=None):
+def create_app(db_path=None, provider=None, agent=None):
     path = str(db_path or os.environ.get("ISSUE_TRACKER_DB", DEFAULT_DB_PATH))
 
     @asynccontextmanager
@@ -19,6 +19,10 @@ def create_app(db_path=None, provider=None):
     app.state.db_path = path
     # None — режим disabled: порада лише за правилами.
     app.state.provider = provider
+    # Агентний режим: параметр agent або змінна TRIAGE_AGENT=1.
+    app.state.agent = (
+        os.environ.get("TRIAGE_AGENT") == "1" if agent is None else agent
+    )
     app.include_router(router)
 
     @app.get("/health")

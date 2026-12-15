@@ -134,5 +134,7 @@ def triage_issue(issue_id: str, request: Request):
     # Тіло запиту не читається; назву й опис сервіс бере із заявки.
     state = request.app.state
     return _respond(
-        lambda: service.triage_issue(state.db_path, issue_id, state.provider)
+        lambda: service.triage_issue(
+            state.db_path, issue_id, state.provider, state.agent
+        )
     )

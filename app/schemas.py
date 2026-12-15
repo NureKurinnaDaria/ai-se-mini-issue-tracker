@@ -8,6 +8,7 @@ from pydantic import (
     ConfigDict,
     Field,
     StringConstraints,
+    TypeAdapter,
     ValidationError,
 )
 from pydantic_core import PydanticCustomError
@@ -100,6 +101,27 @@ class Suggestion(BaseModel):
     category: Literal["frontend", "backend", "account", "other"]
     priority: Priority
     summary: str = Field(min_length=1, max_length=160)
+
+
+class ReadCard(BaseModel):
+    """Дія агента: прочитати одну дозволену картку."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    action: Literal["lookup_card"]
+    card_id: Literal["C-ACCOUNT", "C-BACKEND", "C-FRONTEND", "C-OTHER"]
+
+
+class Finish(BaseModel):
+    """Дія агента: порада готова."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    action: Literal["finish"]
+    suggestion: Suggestion
+
+
+first_action = TypeAdapter(Annotated[ReadCard | Finish, Field(discriminator="action")])
 
 
 class TriageOut(BaseModel):

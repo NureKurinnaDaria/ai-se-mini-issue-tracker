@@ -200,16 +200,21 @@ def list_comments(db_path, raw_id):
         return database.list_comments(conn, issue["id"])
 
 
-def triage_issue(db_path, raw_id, provider=None):
+def triage_issue(db_path, raw_id, provider=None, agent=False):
     """POST /issues/{id}/triage: 404 → порада. Заявку лише читаємо (FR-08)."""
     started = perf_counter()
     with _connection(db_path) as conn:
         issue = _load_issue(conn, raw_id)
-    result = triage.advise(issue["title"], issue["description"], provider)
-    del result["provider_calls"]
+    result = triage.advise(
+        issue["title"], issue["description"], provider, agent=agent
+    )
     return {
         "issue_id": issue["id"],
-        **result,
+        "suggestion": result["suggestion"],
+        "source": result["source"],
+        "fallback_used": result["fallback_used"],
+        "error_code": result["error_code"],
+        "retrieved_card_ids": result["retrieved_card_ids"],
         "needs_review": True,
         "latency_ms": int((perf_counter() - started) * 1000),
     }
