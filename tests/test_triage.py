@@ -237,3 +237,22 @@ def test_env_unknown_provider_is_rejected(db_path, monkeypatch):
 
     with pytest.raises(ValueError):
         create_app(db_path)
+
+
+def test_core_works_without_llm(db_path):
+    """AC-08.2 / NFR-06: звичайний облік працює без ключа й без провайдера."""
+    mock = MockLLM()  # будь-який виклик провайдера підняв би AssertionError
+    with TestClient(create_app(db_path, provider=mock)) as client:
+        issue_id = client.post("/issues", json={"title": "Звичайна заявка"}).json()["id"]
+        assert client.get(f"/issues/{issue_id}").status_code == 200
+        assert client.patch(f"/issues/{issue_id}", json={"priority": "high"}).status_code == 200
+        assert (
+            client.patch(f"/issues/{issue_id}/status", json={"status": "IN_PROGRESS"}).status_code
+            == 200
+        )
+        comment = client.post(
+            f"/issues/{issue_id}/comments", json={"author_id": 1, "text": "Коментар"}
+        )
+        assert comment.status_code == 201
+        assert client.get(f"/issues/{issue_id}/comments").status_code == 200
+    assert mock.prompts == []

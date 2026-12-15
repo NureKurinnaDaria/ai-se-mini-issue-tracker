@@ -40,3 +40,14 @@
   docs/requirements.md — FR-02, «Впорядкування списків»
 - Критерії: US-02 (AC-02.1, AC-02.3, AC-02.5)
 - Сценарії: T04, T05, T06
+
+
+## E. Рекомендація FR-08 (ЛР4)
+
+- Код (app/): triage.py, providers.py, schemas.py (Suggestion, ReadCard, Finish, TriageOut), service.py (triage_issue), routes.py, main.py; data/category_cards.json
+- Тести (tests/): test_triage.py, test_triage_agent.py
+- Читати: docs/api-contract.md — 3.10 POST /issues/{id}/triage;
+  docs/requirements.md — US-08, NFR-06; data/triage-dev.jsonl (лише налаштування правил)
+- Критерії: US-08 (AC-08.1–AC-08.9)
+- Заборонено: змінювати поля заявки й коментарі в маршруті triage; читати data/triage-test.jsonl у коді застосунку; передавати провайдеру еталонні мітки; змінювати T1 (тести ЛР2–ЛР3)
+- Типова задача асистенту: тест для правильно оформленої поради з хибними мітками (AC-08.7)
