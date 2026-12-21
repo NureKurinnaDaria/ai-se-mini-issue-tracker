@@ -91,7 +91,7 @@ def test_wrong_but_valid_answer_is_not_corrected(db_path):
     "response, error_code",
     [
         ("не JSON", "invalid_output"),
-        ("{", "invalid_output"),
+        (RuntimeError("boom"), "unavailable"),
         (f"```json\n{_raw()}\n```", "invalid_output"),
         (_raw(category="mobile"), "invalid_output"),
         (_raw(priority="urgent"), "invalid_output"),

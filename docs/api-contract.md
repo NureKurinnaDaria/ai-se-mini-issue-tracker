@@ -72,7 +72,7 @@
 | 7   | `PATCH /issues/{id}/status`  | Зміна статусу           | 200   | 404, 409, 422 | FR-04, US-04               |
 | 8   | `POST /issues/{id}/comments` | Додати коментар         | 201   | 404, 422      | FR-06, US-06               |
 | 9   | `GET /issues/{id}/comments`  | Список коментарів       | 200   | 404           | FR-06, US-06               |
-| 10  | \POST /issues/{id}/triage`   | ...                     |
+| 10  | `POST /issues/{id}/triage`   | Рекомендація AI         | 200   | 404           | FR-08, US-08               |
 
 ## 3. Опис операцій
 

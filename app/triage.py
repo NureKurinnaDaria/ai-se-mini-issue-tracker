@@ -160,7 +160,12 @@ def build_agent_prompt(title, description, cards):
 def _ask(provider, prompt, result):
     """Один виклик провайдера: лічильник перед спробою, ліміт розміру до JSON."""
     result["provider_calls"] += 1
-    raw = provider.generate(prompt)
+    try:
+        raw = provider.generate(prompt)
+    except (TimeoutError, ProviderUnavailable):
+        raise
+    except Exception as exc:  # будь-який інший збій провайдера: резервна порада
+        raise ProviderUnavailable(str(exc)) from exc
     if len(raw.encode("utf-8")) > MAX_RAW_BYTES:
         raise ValueError("відповідь завелика")
     return raw
