@@ -10,7 +10,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from app.providers import ProviderUnavailable
-from app.schemas import Finish, ReadCard, Suggestion, first_action
+from app.schemas import Finish, Suggestion, first_action
 
 CARDS_PATH = Path(__file__).resolve().parent.parent / "data" / "category_cards.json"
 MAX_RAW_BYTES = 4096
