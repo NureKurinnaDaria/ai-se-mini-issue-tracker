@@ -18,6 +18,8 @@ https://drive.google.com/file/d/1RB_ghVUb4DY0W8fD-CxE4u5KGgz54iLX/view?usp=shari
 Відеозахист ЛР3:
 https://drive.google.com/file/d/188t4fqJYNF1Qki4mC0iHOo9T47piRY9U/view?usp=sharing
 
+Відеозахист ЛР4: https://drive.google.com/file/d/1wdgVIJAcjcQYNZbAQiSIYeMkIgMONqAv/view?usp=sharing
+
 ## Документація (папка `docs/`)
 
 | Файл                                          | Зміст                                                                       |
